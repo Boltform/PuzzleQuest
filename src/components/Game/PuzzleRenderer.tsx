@@ -27,12 +27,22 @@ export function PuzzleRenderer({
 }: PuzzleRendererProps) {
   
   // Safety check for undefined puzzle
-  if (!puzzle || !puzzle.type) {
-    console.error('PuzzleRenderer: Invalid puzzle data received', puzzle);
+  if (!puzzle) {
+    console.error('PuzzleRenderer: No puzzle provided');
     return (
       <div className="p-8 text-center">
         <h3 className="text-lg font-semibold text-red-600 mb-2">Puzzle Loading Error</h3>
-        <p className="text-muted-foreground">Unable to load puzzle. Please try again.</p>
+        <p className="text-muted-foreground">No puzzle data available. Please try again.</p>
+      </div>
+    );
+  }
+  
+  if (!puzzle.type) {
+    console.error('PuzzleRenderer: Invalid puzzle data received', puzzle);
+    return (
+      <div className="p-8 text-center">
+        <h3 className="text-lg font-semibold text-red-600 mb-2">Invalid Puzzle Type</h3>
+        <p className="text-muted-foreground">Puzzle type is missing. Please try selecting different options.</p>
       </div>
     );
   }
